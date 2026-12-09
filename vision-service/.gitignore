@@ -1,0 +1,18 @@
+# Python Sanal Ortamları
+.venv/
+venv/
+env/
+
+# Derlenmiş Python Dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ortam Değişkenleri ve Modeller
+.env
+models/*.task
+
+# IDE ve Loglar
+.idea/
+.vscode/
+*.log

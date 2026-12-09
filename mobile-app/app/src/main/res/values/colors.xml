@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bluetech Kurumsal Renk Paleti -->
+    <color name="bluetech_bg_dark">#080E1E</color>
+    <color name="bluetech_surface">#101A32</color>
+    <color name="bluetech_surface_elevated">#172546</color>
+    <color name="bluetech_border">#243866</color>
+
+    <!-- Elektrik Mavisi Vurgu (#00A8E8) -->
+    <color name="bluetech_electric_blue">#00A8E8</color>
+    <color name="bluetech_electric_blue_dark">#007EA7</color>
+    <color name="bluetech_electric_blue_soft">#2200A8E8</color>
+
+    <!-- Yüksek Kontrastlı Durum Renkleri -->
+    <color name="status_safe_green">#00E676</color>
+    <color name="status_safe_bg">#2200E676</color>
+    <color name="status_danger_red">#FF3D57</color>
+    <color name="status_danger_bg">#26FF3D57</color>
+    <color name="status_warning_amber">#FFB300</color>
+    <color name="status_warning_bg">#26FFB300</color>
+
+    <!-- Metin Renkleri -->
+    <color name="text_primary">#F4F8FF</color>
+    <color name="text_secondary">#9BB0D3</color>
+    <color name="text_muted">#6981AB</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>

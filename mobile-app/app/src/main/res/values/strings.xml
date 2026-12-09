@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bluetech Charge</string>
+    <string name="app_subtitle">Akıllı Yolculuk ve Şarj Molası Asistanı</string>
+    <string name="wallet_label">BLUETECH ENERJİ CÜZDANI</string>
+    <string name="wallet_subtitle">BT232 120 kW DC Ekosistemi • Mola Egzersizi Başına +2.0 kWh</string>
+    <string name="server_settings_title">Görüntü İşleme Sunucusu (FastAPI)</string>
+    <string name="server_ip_hint">Örn: http://192.168.1.35:8000</string>
+    <string name="btn_save_ip">Kaydet</string>
+    <string name="btn_test_connection">Bağlantıyı Test Et</string>
+    <string name="btn_start_driving">Sürüş Modunu Başlat</string>
+    <string name="history_title">Geçmiş Şarj ve Mola Egzersizi Kayıtları</string>
+    <string name="history_empty">Henüz kayıtlı şarj molası egzersizi bulunmuyor.\nDC şarj molasında 5 tekrarlı esneme egzersizini tamamlayarak +2.0 kWh Bluetech bonusu kazanabilirsiniz.</string>
+    <string name="driving_safe_banner">Sürüş Güvenli</string>
+    <string name="camera_permission_needed">Yorgunluk takibi için ön kamera izni gereklidir.</string>
+    <string name="btn_grant_camera">Kamera İzni Ver</string>
+</resources>
