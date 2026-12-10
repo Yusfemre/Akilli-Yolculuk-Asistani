@@ -10,19 +10,33 @@
         android:id="@+id/previewView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:implementationMode="compatible"
-        app:scaleType="fillCenter"
+        app:implementationMode="performance"
+        app:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Üst Güvenli Sürüş Durum Çubuğu -->
+    <!-- Python Servisinden Dönen İşaretli (EAR/MAR veya El İskeleti) Görüntü Katmanı -->
+    <ImageView
+        android:id="@+id/ivAnnotatedFrame"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/bluetech_bg_dark"
+        android:contentDescription="İşlenmiş Kamera Görüntüsü"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Üst Sürüş Güvenlik Durum Çubuğu + Yedek Test Butonu -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardTopStatus"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="14dp"
         app:cardBackgroundColor="@color/bluetech_surface"
         app:cardCornerRadius="16dp"
         app:cardElevation="6dp"
@@ -52,7 +66,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -62,17 +76,108 @@
                     android:layout_height="wrap_content"
                     android:text="@string/driving_safe_banner"
                     android:textColor="@color/status_safe_green"
-                    android:textSize="17sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvActiveMode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ön Kamera Önizleme Aktif • MOD: DRIVING"
+                    android:text="MOD: DRIVING • Bağlanıyor..."
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
+
+            <!-- Sunum Sigortası: Manuel Yorgunluk Tetikleyici -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTestFatigue"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="Test: Yorgunluk"
+                android:textAllCaps="false"
+                android:textColor="@color/status_warning_amber"
+                android:textSize="11sp"
+                app:cornerRadius="10dp"
+                app:strokeColor="@color/status_warning_amber" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Harita İle Birlikte Kullan (Picture-in-Picture Küçük Yüzen Pencere) Butonu -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMapPipMode"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="14dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:paddingHorizontal="14dp"
+        android:text="Harita ile Kullan (Küçük Pencere)"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/bluetech_surface_elevated"
+        app:cornerRadius="20dp"
+        app:icon="@drawable/ic_map_pip"
+        app:iconGravity="textStart"
+        app:iconPadding="6dp"
+        app:iconSize="18dp"
+        app:iconTint="@color/bluetech_electric_blue"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardTopStatus"
+        app:strokeColor="@color/bluetech_electric_blue"
+        app:strokeWidth="1dp" />
+
+    <!-- Picture-in-Picture (PiP) Küçük Pencere Moduna Özel Yüksek Kontrastlı Mini Gösterge -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPipOverlay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#E6080E1E"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/status_safe_green"
+        app:strokeWidth="2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="6dp">
+
+            <TextView
+                android:id="@+id/tvPipTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="SÜRÜŞ GÜVENLİ"
+                android:textColor="@color/status_safe_green"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPipSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:text="Yorgunluk Takibi Aktif"
+                android:textColor="@color/text_primary"
+                android:textSize="9sp"
+                android:visibility="gone" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -121,12 +226,140 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Alt Canlı EAR / MAR Metrik Çubuğu -->
+    <!-- EKRAN DEĞİŞMEDEN Alt Yarıda Açılan Yüksek Kontrastlı Temassız Onay Kartı (Overlay) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardFatigueOverlay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/bluetech_surface"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="12dp"
+        app:layout_constraintBottom_toTopOf="@id/cardMetricsBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/status_danger_red"
+        app:strokeWidth="2.5dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Yorgunluk Algılandı!"
+                    android:textColor="@color/status_danger_red"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvOverlayCountdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_status_pill"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="10 sn"
+                    android:textColor="@color/status_warning_amber"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="12 km ileride Bluetech BT232 (120 kW DC) boş. Rezerve edilsin mi?"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Temassız El Hareketi Modu Aktif (Kameraya elinizi gösterin veya seçin)"
+                android:textColor="@color/bluetech_electric_blue"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- 10 Saniyelik Geri Sayım Barı -->
+            <ProgressBar
+                android:id="@+id/progressOverlayCountdown"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="12dp"
+                android:max="10000"
+                android:progress="10000"
+                android:progressBackgroundTint="@color/bluetech_border"
+                android:progressTint="@color/bluetech_electric_blue" />
+
+            <!-- İki İkonlu Seçenek: Başparmak Yukarı = Rezerve Et | Açık El = Ertele -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApproveReservation"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1.15"
+                    android:text="Başparmak Yukarı\nRezerve Et"
+                    android:textAllCaps="false"
+                    android:textColor="@color/bluetech_bg_dark"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/status_safe_green"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_thumb_up"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp"
+                    app:iconTint="@color/bluetech_bg_dark" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDismissWarning"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="Açık El\nErtele"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_open_palm"
+                    app:iconGravity="textStart"
+                    app:iconPadding="6dp"
+                    app:iconTint="@color/text_primary"
+                    app:strokeColor="@color/bluetech_border"
+                    app:strokeWidth="1.5dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Alt Canlı EAR / MAR / El Komutu Metrik Çubuğu -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardMetricsBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="14dp"
         app:cardBackgroundColor="@color/bluetech_surface"
         app:cardCornerRadius="14dp"
         app:cardElevation="6dp"
@@ -141,7 +374,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="12dp">
 
             <TextView
                 android:id="@+id/tvEarMetric"
@@ -149,14 +382,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Göz Açıklığı (EAR): --"
+                android:text="Göz (EAR): --"
                 android:textColor="@color/bluetech_electric_blue"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="1dp"
-                android:layout_height="20dp"
+                android:layout_height="18dp"
                 android:background="@color/bluetech_border" />
 
             <TextView
@@ -165,9 +398,9 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="Ağız Açıklığı (MAR): --"
+                android:text="Ağız (MAR): --"
                 android:textColor="@color/bluetech_electric_blue"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
